@@ -1,0 +1,1555 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>VVITU Student Result Processing System (SRPS)</title>
+    <meta
+      name="description"
+      content="University academic result processing portal for Vasireddy Venkatadri International Technological University with Faculty internal mark entry, HOD verification, Admin relative grading and publishing, and printable Student result statements."
+    />
+    <meta property="og:title" content="VVITU Student Result Processing System (SRPS)" />
+    <meta
+      property="og:description"
+      content="Vasireddy Venkatadri International Technological University — Student Result Processing System (SRPS)."
+    />
+    <meta property="og:type" content="website" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="./styles.css" />
+    <script>
+      (function () {
+        try {
+          if (window.localStorage.getItem('vvitu_srps_theme') === 'dark') {
+            document.documentElement.setAttribute('data-theme', 'dark');
+          }
+        } catch (e) {}
+      })();
+    </script>
+  </head>
+  <body>
+    <!-- Top Institutional Navigation Bar (matches vvitu.ac.in onyx & coral theme) -->
+    <header id="app-header" class="app-header no-print">
+      <div class="header-utility">
+        <div class="header-utility-inner">
+          <span>Vasireddy Venkatadri International Technological University &middot; Nambur, Guntur</span>
+          <span>Office of the Controller of Examinations &middot; SRPS</span>
+        </div>
+      </div>
+      <div class="header-inner">
+        <a href="#top" class="brand-lockup" id="brand-home">
+          <span class="logo-pill">
+            <img
+              src="https://www.vvitu.ac.in/assets/VVIT_logo-BtT-k3OM.png"
+              alt="Vasireddy Venkatadri International Technological University Logo"
+              referrerpolicy="no-referrer"
+              class="vvitu-logo-img"
+              onerror="this.hidden=true;this.nextElementSibling.hidden=false;"
+            />
+            <svg class="vvitu-logo-fallback" viewBox="0 0 40 40" width="32" height="32" aria-hidden="true" hidden>
+              <path d="M20 3L6 8.5V19.5C6 28.4 11.9 35.9 20 38.5C28.1 35.9 34 28.4 34 19.5V8.5L20 3Z" fill="#E06D58" stroke="#293A68" stroke-width="2" />
+              <path d="M13 15L20 27L27 15" fill="none" stroke="#FFFFFF" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" />
+              <circle cx="20" cy="11.5" r="2" fill="#293A68" />
+            </svg>
+          </span>
+          <span class="brand-text">
+            <span class="brand-university">VVIT University</span>
+            <span class="brand-subtitle">Student Result Processing System</span>
+          </span>
+        </a>
+
+        <nav id="header-nav" class="header-nav" aria-label="Primary Workspace Navigation"></nav>
+
+        <div id="header-actions" class="header-actions">
+          <button
+            type="button"
+            id="btn-theme-toggle"
+            class="btn btn-outline-light theme-toggle-btn"
+            aria-pressed="false"
+            aria-label="Switch to dark mode"
+            title="Switch to dark mode"
+          >
+            <svg id="theme-icon-moon" class="theme-icon" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z" />
+            </svg>
+            <svg id="theme-icon-sun" class="theme-icon" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" hidden>
+              <circle cx="12" cy="12" r="5" />
+              <line x1="12" y1="1" x2="12" y2="3" />
+              <line x1="12" y1="21" x2="12" y2="23" />
+              <line x1="4.22" y1="4.22" x2="5.64" y2="5.64" />
+              <line x1="18.36" y1="18.36" x2="19.78" y2="19.78" />
+              <line x1="1" y1="12" x2="3" y2="12" />
+              <line x1="21" y1="12" x2="23" y2="12" />
+              <line x1="4.22" y1="19.78" x2="5.64" y2="18.36" />
+              <line x1="18.36" y1="5.64" x2="19.78" y2="4.22" />
+            </svg>
+          </button>
+          <button type="button" id="btn-header-home" class="btn btn-outline-light btn-sm" hidden>
+            Home
+          </button>
+          <button type="button" id="btn-header-login" class="btn btn-primary-light btn-sm">
+            Login
+          </button>
+          <span id="header-user-meta" class="header-user-meta" hidden></span>
+          <button type="button" id="btn-sign-out" class="btn btn-primary-light btn-sm" hidden>
+            Sign Out
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <!-- Global Status Alert Banner -->
+    <div id="global-alert-wrap" class="container no-print" hidden>
+      <div id="global-alert" class="alert" role="status" aria-live="polite">
+        <div class="alert-body">
+          <strong id="global-alert-title" class="alert-title"></strong>
+          <span id="global-alert-message" class="alert-message"></span>
+        </div>
+        <button type="button" id="btn-dismiss-alert" class="alert-close" aria-label="Dismiss notification">
+          &times;
+        </button>
+      </div>
+    </div>
+
+    <main id="app-main" class="app-main">
+      <!-- 0. OPENING LANDING PAGE -->
+      <section id="view-landing" class="view-section landing-page">
+        <div class="container">
+          <!-- Hero Section -->
+          <div id="landing-overview" class="landing-hero">
+            <div class="landing-hero-copy">
+              <p class="landing-meta-line">
+                <span>Office of the Controller of Examinations</span>
+                <span aria-hidden="true">&middot;</span>
+                <span>Nambur, Guntur</span>
+              </p>
+              <h1 class="landing-headline">Student Result Processing System</h1>
+              <p class="landing-lead">
+                The official academic examination portal for Vasireddy Venkatadri International Technological University. Coordinate course-faculty allocations, course-scoped internal marks entry, departmental verification, and published semester grade memos in one audited workflow.
+              </p>
+
+              <div class="landing-hero-actions">
+                <button type="button" class="btn btn-primary" data-open-login>
+                  Sign In to Portal
+                </button>
+                <button type="button" class="btn btn-secondary" data-landing-scroll="#landing-workflow">
+                  Explore Workflow
+                </button>
+              </div>
+
+              <div class="landing-facts-strip" aria-label="Portal Scope">
+                <div class="landing-fact">
+                  <strong class="landing-fact-num mono">09</strong>
+                  <span class="landing-fact-label">Active Courses Cataloged</span>
+                </div>
+                <div class="landing-fact">
+                  <strong class="landing-fact-num mono">04</strong>
+                  <span class="landing-fact-label">Role-Scoped Workspaces</span>
+                </div>
+                <div class="landing-fact">
+                  <strong class="landing-fact-num mono">A4 / PDF</strong>
+                  <span class="landing-fact-label">Official Grade Memos</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="landing-hero-media">
+              <img
+                src="/assets/vvitu-university-block.jpg"
+                alt="Vasireddy Venkatadri International Technological University (VVIT University) main campus building"
+                referrerpolicy="no-referrer"
+                class="landing-hero-img"
+                onerror="this.hidden=true;this.nextElementSibling.hidden=false;"
+              />
+              <div class="landing-hero-fallback" hidden>
+                <span class="landing-fallback-mark mono">VVITU &middot; SRPS</span>
+                <p>Vasireddy Venkatadri International Technological University</p>
+              </div>
+              <div class="landing-hero-scrim">
+                <span class="landing-hero-caption-title">Vasireddy Venkatadri International Technological University</span>
+                <span class="landing-hero-caption-sub">Examination Cell &middot; Academic Result Processing &amp; Verification</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- 4-Stage Examination Workflow -->
+          <div id="landing-workflow" class="landing-section">
+            <div class="landing-section-head">
+              <p class="landing-section-kicker">Examination Workflow</p>
+              <h2 class="landing-section-title">Four-stage academic verification from allocation to grade memo</h2>
+              <p class="landing-section-desc">
+                Every mark entry and faculty assignment passes through strict role boundaries and server-verified state transitions before reaching students.
+              </p>
+            </div>
+
+            <div class="landing-workflow-grid">
+              <article class="landing-step">
+                <span class="landing-step-num mono">01.</span>
+                <h3>Course &amp; Faculty Allocation</h3>
+                <p>
+                  Administrators maintain the official course catalog, assign or reassign authorized faculty, and preserve an immutable audit history of every allocation change.
+                </p>
+              </article>
+
+              <article class="landing-step">
+                <span class="landing-step-num mono">02.</span>
+                <h3>Course-Scoped Marks Entry</h3>
+                <p>
+                  Assigned faculty access exclusively their allocated courses to record assessment marks, save work-in-progress drafts, and submit finalized sheets for review.
+                </p>
+              </article>
+
+              <article class="landing-step">
+                <span class="landing-step-num mono">03.</span>
+                <h3>Departmental Verification</h3>
+                <p>
+                  Heads of Department audit submitted course sheets, return records with mandatory correction remarks if discrepancies appear, or approve them for external processing.
+                </p>
+              </article>
+
+              <article class="landing-step">
+                <span class="landing-step-num mono">04.</span>
+                <h3>Result Publishing &amp; Memos</h3>
+                <p>
+                  The Examination Cell enters external exam scores, calculates cohort results, publishes official grades, and enables printable A4, PDF, and CSV student grade memos.
+                </p>
+              </article>
+            </div>
+          </div>
+
+          <!-- Role-Based Portals Directory -->
+          <div id="landing-portals" class="landing-section">
+            <div class="landing-section-head">
+              <p class="landing-section-kicker">Role-Based Access</p>
+              <h2 class="landing-section-title">Dedicated workspaces for each institutional responsibility</h2>
+              <p class="landing-section-desc">
+                Sign in with your institutional account to open the workspace scoped to your role.
+              </p>
+            </div>
+
+            <div class="landing-roles-grid">
+              <article class="landing-role-card landing-role-wide">
+                <div class="landing-role-top">
+                  <span class="landing-role-meta">Examination Cell &middot; Full Governance</span>
+                  <h3>Controller of Examinations (Admin)</h3>
+                  <p>
+                    Manage the official course directory, assign or revoke faculty allocations, sync student rosters, track marks submissions across courses, enter external scores, and publish finalized semester results.
+                  </p>
+                </div>
+                <div class="landing-role-foot">
+                  <button type="button" class="link-btn" data-open-login="admin@vvitu.demo">
+                    Sign in as Admin &rarr;
+                  </button>
+                </div>
+              </article>
+
+              <article class="landing-role-card">
+                <div class="landing-role-top">
+                  <span class="landing-role-meta">Course Instructors &middot; Scoped Access</span>
+                  <h3>Faculty Workspace</h3>
+                  <p>
+                    Access only courses explicitly assigned to your faculty profile, enter assessment marks, save drafts, and submit verified records to the Head of Department.
+                  </p>
+                </div>
+                <div class="landing-role-foot">
+                  <button type="button" class="link-btn" data-open-login>
+                    Faculty Sign-In &rarr;
+                  </button>
+                </div>
+              </article>
+
+              <article class="landing-role-card">
+                <div class="landing-role-top">
+                  <span class="landing-role-meta">Department Review &middot; Sign-Off</span>
+                  <h3>Head of Department (HOD)</h3>
+                  <p>
+                    Inspect faculty-submitted internal marks by course status, return entries with mandatory remarks for correction, or approve sheets for examination processing.
+                  </p>
+                </div>
+                <div class="landing-role-foot">
+                  <button type="button" class="link-btn" data-open-login="hod@vvitu.demo">
+                    Sign in as HOD &rarr;
+                  </button>
+                </div>
+              </article>
+
+              <article class="landing-role-card landing-role-wide">
+                <div class="landing-role-top">
+                  <span class="landing-role-meta">Students &middot; Official Statements</span>
+                  <h3>Student Academic Portal</h3>
+                  <p>
+                    View officially published course grades, earned credits, and 10-point SGPA calculations. Export provisional semester grade memos directly to PDF, CSV, or print-ready A4 format.
+                  </p>
+                </div>
+                <div class="landing-role-foot">
+                  <button type="button" class="link-btn" data-open-login>
+                    Student Portal Sign-In &rarr;
+                  </button>
+                </div>
+              </article>
+            </div>
+          </div>
+
+          <!-- Actual Indexed Course Directory Preview -->
+          <div id="landing-courses" class="landing-section">
+            <div class="landing-section-head landing-section-head-row">
+              <div>
+                <p class="landing-section-kicker">Academic Catalog</p>
+                <h2 class="landing-section-title">Indexed Courses &amp; Assigned Faculty</h2>
+              </div>
+              <button type="button" class="btn btn-secondary btn-sm" data-open-login>
+                Manage in Admin Console
+              </button>
+            </div>
+
+            <div class="table-wrap">
+              <table class="data-table">
+                <thead>
+                  <tr>
+                    <th>Course Code</th>
+                    <th>Course Name</th>
+                    <th>Assigned Faculty</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td class="mono">MAT1.201</td>
+                    <td><strong>Complex Variables and Linear Algebra</strong></td>
+                    <td>Ch. Nagarat... <span class="muted-text">(Name unconfirmed)</span></td>
+                  </tr>
+                  <tr>
+                    <td class="mono">CSEL201</td>
+                    <td><strong>Discrete Mathematical Structures</strong></td>
+                    <td>Ch. Maheswari</td>
+                  </tr>
+                  <tr>
+                    <td class="mono">CSEL202</td>
+                    <td><strong>Object Oriented Programming in Java</strong></td>
+                    <td>K. RajaniDevi</td>
+                  </tr>
+                  <tr>
+                    <td class="mono">CSEL203</td>
+                    <td><strong>Data Structures and Algorithms</strong></td>
+                    <td>K. P. Babu</td>
+                  </tr>
+                  <tr>
+                    <td class="mono">CSEL204</td>
+                    <td><strong>Computer Organization and Architecture</strong></td>
+                    <td>Venkata Hanuman</td>
+                  </tr>
+                  <tr>
+                    <td class="mono">CSEL207</td>
+                    <td><strong>Software Engineering</strong></td>
+                    <td>P. Srinivasa Rao</td>
+                  </tr>
+                  <tr>
+                    <td class="mono">HSMI101</td>
+                    <td><strong>Quantitative Skills</strong></td>
+                    <td>B. Srinivasa Rao</td>
+                  </tr>
+                  <tr>
+                    <td class="mono">HSML103</td>
+                    <td><strong>Universal Human Values</strong></td>
+                    <td>B. Sireesha</td>
+                  </tr>
+                  <tr>
+                    <td class="mono">HSMN103</td>
+                    <td><strong>Burlington</strong></td>
+                    <td>P. V. Dharmarajan</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          <!-- Quiet Institutional Footer -->
+          <footer class="landing-footer">
+            <div>
+              <strong>Vasireddy Venkatadri International Technological University</strong>
+              <p class="muted-text">Nambur, Guntur District, Andhra Pradesh &middot; Office of the Controller of Examinations</p>
+            </div>
+            <div class="landing-footer-actions">
+              <button type="button" class="link-btn" data-open-login>Portal Login</button>
+            </div>
+          </footer>
+        </div>
+      </section>
+
+      <!-- 1. LOGIN VIEW (Centered Elevated University Card) -->
+      <section id="view-login" class="view-section" hidden>
+        <div class="login-centered-wrap">
+          <div class="login-card card">
+            <div class="login-back-row">
+              <button type="button" id="btn-login-back-home" class="link-btn login-back-link">
+                &larr; Back to Portal Overview
+              </button>
+            </div>
+            <div class="login-brand-header">
+              <div class="logo-pill logo-pill-lg">
+                <img
+                  src="https://www.vvitu.ac.in/assets/VVIT_logo-BtT-k3OM.png"
+                  alt="Vasireddy Venkatadri International Technological University Logo"
+                  referrerpolicy="no-referrer"
+                  class="vvitu-logo-img vvitu-logo-img-lg"
+                  onerror="this.hidden=true;this.nextElementSibling.hidden=false;"
+                />
+                <svg class="vvitu-logo-fallback" viewBox="0 0 80 80" width="54" height="54" aria-hidden="true" hidden>
+                  <path d="M40 5L11 16V38C11 56.2 23.3 71.8 40 77C56.7 71.8 69 56.2 69 38V16L40 5Z" fill="#E06D58" stroke="#293A68" stroke-width="2.5" />
+                  <path d="M26 29L40 54L54 29" fill="none" stroke="#FFFFFF" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" />
+                  <path d="M31.5 29L40 44L48.5 29" fill="none" stroke="#293A68" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" />
+                  <circle cx="40" cy="21" r="3" fill="#293A68" />
+                </svg>
+              </div>
+              <h1 class="login-university-name">Vasireddy Venkatadri International Technological University</h1>
+              <p class="login-portal-subtitle">Student Result Processing System (SRPS)</p>
+            </div>
+
+            <div id="login-error" class="alert alert-error" role="alert" hidden>
+              <div class="alert-body">
+                <strong class="alert-title">Authentication Failed</strong>
+                <span id="login-error-text" class="alert-message"></span>
+              </div>
+            </div>
+
+            <form id="login-form" class="stack-form" novalidate>
+              <div class="form-field">
+                <label for="login-email">Institutional Email</label>
+                <input
+                  type="email"
+                  id="login-email"
+                  name="email"
+                  autocomplete="email"
+                  placeholder="name@vvitu.demo"
+                  required
+                />
+              </div>
+
+              <div class="form-field">
+                <label for="login-password">Password</label>
+                <input
+                  type="password"
+                  id="login-password"
+                  name="password"
+                  autocomplete="current-password"
+                  placeholder="Enter your password"
+                  required
+                />
+              </div>
+
+              <button type="submit" id="btn-login-submit" class="btn btn-primary btn-full">
+                Sign In to SRPS
+              </button>
+            </form>
+
+            <div class="demo-box">
+              <div class="demo-box-header">
+                <h3>1-Click Role Login</h3>
+                <span class="muted-text">Select role or assigned faculty to autofill</span>
+              </div>
+              <div class="demo-pills-row" style="grid-template-columns: repeat(2, 1fr); margin-bottom: 12px;">
+                <button
+                  type="button"
+                  class="demo-cred-btn demo-role-pill"
+                  data-demo-email="admin@vvitu.demo"
+                  data-demo-pass="Demo@1234"
+                  title="Controller of Examinations"
+                >
+                  Admin (Controller of Exams)
+                </button>
+                <button
+                  type="button"
+                  class="demo-cred-btn demo-role-pill"
+                  data-demo-email="hod@vvitu.demo"
+                  data-demo-pass="Demo@1234"
+                  title="Head of Department"
+                >
+                  HOD (Dept Review)
+                </button>
+              </div>
+
+              <div class="demo-box-header">
+                <h3>Actual Assigned Faculty (9 Courses)</h3>
+                <span class="muted-text">Logs directly into faculty-specific portal</span>
+              </div>
+              <div class="demo-faculty-grid">
+                <button
+                  type="button"
+                  class="demo-cred-btn demo-fac-btn"
+                  data-demo-email="ch.nagarat@vvitu.demo"
+                  data-demo-pass="Demo@1234"
+                  title="MAT1.201: Complex Variables and Linear Algebra"
+                >
+                  <span class="demo-fac-name">Ch. Nagarat...</span>
+                  <span class="demo-fac-code">MAT1.201</span>
+                </button>
+                <button
+                  type="button"
+                  class="demo-cred-btn demo-fac-btn"
+                  data-demo-email="ch.maheswari@vvitu.demo"
+                  data-demo-pass="Demo@1234"
+                  title="CSEL201: Discrete Mathematical Structures"
+                >
+                  <span class="demo-fac-name">Ch. Maheswari</span>
+                  <span class="demo-fac-code">CSEL201</span>
+                </button>
+                <button
+                  type="button"
+                  class="demo-cred-btn demo-fac-btn"
+                  data-demo-email="rajani.devi@vvitu.demo"
+                  data-demo-pass="Demo@1234"
+                  title="CSEL202: Object Oriented Programming in Java"
+                >
+                  <span class="demo-fac-name">K. RajaniDevi</span>
+                  <span class="demo-fac-code">CSEL202</span>
+                </button>
+                <button
+                  type="button"
+                  class="demo-cred-btn demo-fac-btn"
+                  data-demo-email="kp.babu@vvitu.demo"
+                  data-demo-pass="Demo@1234"
+                  title="CSEL203: Data Structures and Algorithms"
+                >
+                  <span class="demo-fac-name">K. P. Babu</span>
+                  <span class="demo-fac-code">CSEL203</span>
+                </button>
+                <button
+                  type="button"
+                  class="demo-cred-btn demo-fac-btn"
+                  data-demo-email="venkata.hanuman@vvitu.demo"
+                  data-demo-pass="Demo@1234"
+                  title="CSEL204: Computer Organization and Architecture"
+                >
+                  <span class="demo-fac-name">Venkata Hanuman</span>
+                  <span class="demo-fac-code">CSEL204</span>
+                </button>
+                <button
+                  type="button"
+                  class="demo-cred-btn demo-fac-btn"
+                  data-demo-email="p.srinivasa.rao@vvitu.demo"
+                  data-demo-pass="Demo@1234"
+                  title="CSEL207: Software Engineering"
+                >
+                  <span class="demo-fac-name">P. Srinivasa Rao</span>
+                  <span class="demo-fac-code">CSEL207</span>
+                </button>
+                <button
+                  type="button"
+                  class="demo-cred-btn demo-fac-btn"
+                  data-demo-email="b.srinivasa.rao@vvitu.demo"
+                  data-demo-pass="Demo@1234"
+                  title="HSMI101: Quantitative Skills"
+                >
+                  <span class="demo-fac-name">B. Srinivasa Rao</span>
+                  <span class="demo-fac-code">HSMI101</span>
+                </button>
+                <button
+                  type="button"
+                  class="demo-cred-btn demo-fac-btn"
+                  data-demo-email="b.sireesha@vvitu.demo"
+                  data-demo-pass="Demo@1234"
+                  title="HSML103: Universal Human Values"
+                >
+                  <span class="demo-fac-name">B. Sireesha</span>
+                  <span class="demo-fac-code">HSML103</span>
+                </button>
+                <button
+                  type="button"
+                  class="demo-cred-btn demo-fac-btn"
+                  data-demo-email="pv.dharmarajan@vvitu.demo"
+                  data-demo-pass="Demo@1234"
+                  title="HSMN103: Burlington"
+                >
+                  <span class="demo-fac-name">P. V. Dharmarajan</span>
+                  <span class="demo-fac-code">HSMN103</span>
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 2. ADMIN DASHBOARD -->
+      <section id="view-admin" class="view-section container" hidden>
+        <div class="page-head">
+          <div>
+            <p class="page-kicker">Office of the Controller of Examinations</p>
+            <h1 class="page-title">Admin Course &amp; Result Management Console</h1>
+          </div>
+        </div>
+
+        <!-- Admin KPI Summary Strip (Actual Data Metrics Only - No Dummy Statistics) -->
+        <div class="kpi-grid">
+          <div class="kpi-card">
+            <span class="kpi-label">Total Courses</span>
+            <strong id="kpi-admin-total-courses" class="kpi-value mono">9 Courses</strong>
+            <span class="kpi-sub">Actual imported course catalog</span>
+          </div>
+          <div class="kpi-card kpi-card-gold">
+            <span class="kpi-label">Faculty Assignments</span>
+            <strong id="kpi-admin-assigned-faculty" class="kpi-value mono">9 Assigned</strong>
+            <span class="kpi-sub">Active faculty allocations</span>
+          </div>
+          <div class="kpi-card">
+            <span class="kpi-label">Unassigned Courses</span>
+            <strong id="kpi-admin-unassigned-courses" class="kpi-value mono">0 Unassigned</strong>
+            <span class="kpi-sub">Awaiting faculty allocation</span>
+          </div>
+          <div class="kpi-card">
+            <span class="kpi-label">Marks Submissions</span>
+            <strong id="kpi-admin-pending-verification" class="kpi-value mono">0 Submitted</strong>
+            <span class="kpi-sub">Pending verification records</span>
+          </div>
+        </div>
+
+        <!-- Admin Tab 1: Course Management (Requirement #2, #5, #6, #8) -->
+        <div id="admin-tab-courses" class="tab-panel">
+          <div class="card">
+            <div class="card-toolbar">
+              <div>
+                <h2>Course Management Directory</h2>
+                <p class="muted-text">Overview of actual courses, faculty assignments, and institutional details. Only fields with verified actual data are populated.</p>
+              </div>
+              <div class="toolbar-controls">
+                <input
+                  type="search"
+                  id="admin-course-search"
+                  class="search-input"
+                  placeholder="Search by course code or course name..."
+                  aria-label="Search courses by code or title"
+                />
+                <select id="admin-course-status-filter" class="select-input" aria-label="Filter courses by status">
+                  <option value="all">All Assignments &amp; Statuses</option>
+                  <option value="assigned">Assigned Faculty Only</option>
+                  <option value="unassigned">Unassigned Courses</option>
+                  <option value="draft">Draft (Open for Marks)</option>
+                  <option value="submitted">Submitted for Verification</option>
+                  <option value="approved">Approved</option>
+                  <option value="published">Published</option>
+                </select>
+                <button type="button" id="btn-admin-open-student-sync" class="btn btn-secondary btn-sm">
+                  Sync / Import Students
+                </button>
+                <button type="button" id="btn-admin-assign-all-students" class="btn btn-primary btn-sm">
+                  Assign All Students to All Courses
+                </button>
+                <button type="button" id="btn-admin-refresh-courses" class="btn btn-secondary btn-sm">
+                  Refresh
+                </button>
+              </div>
+            </div>
+
+            <div class="table-wrap table-scroll-sm">
+              <table class="data-table">
+                <thead>
+                  <tr>
+                    <th>Course Code</th>
+                    <th>Course Name</th>
+                    <th>Assigned Faculty</th>
+                    <th>Department</th>
+                    <th>Semester</th>
+                    <th class="num">Credits</th>
+                    <th>Course Category</th>
+                    <th>Status</th>
+                    <th class="actions-col">Action</th>
+                  </tr>
+                </thead>
+                <tbody id="admin-courses-tbody">
+                  <tr>
+                    <td colspan="9" class="table-empty">Loading courses...</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          <!-- Marks Submission Tracking by Course (Requirement #6) -->
+          <div class="card workspace-card" style="margin-top: 24px;">
+            <div class="card-toolbar">
+              <div>
+                <h2>Marks Submission Tracking</h2>
+                <p class="muted-text">Live tracking of marks entry drafts, submitted records, and verification status across all actual courses.</p>
+              </div>
+            </div>
+            <div class="table-wrap table-scroll-sm">
+              <table class="data-table">
+                <thead>
+                  <tr>
+                    <th>Code</th>
+                    <th>Course Name</th>
+                    <th>Assigned Faculty</th>
+                    <th>Registered Students</th>
+                    <th>Submission Status</th>
+                    <th>Submitted At</th>
+                    <th class="actions-col">Action</th>
+                  </tr>
+                </thead>
+                <tbody id="admin-tracking-tbody">
+                  <tr>
+                    <td colspan="7" class="table-empty">Loading submission tracking...</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+
+        <!-- Admin Tab 2: Marks Processing & Relative Grading Workspace -->
+        <div id="admin-tab-processing" class="tab-panel" hidden>
+          <div id="admin-course-workspace" class="card workspace-card">
+            <div class="workspace-header">
+              <div>
+                <div class="workspace-title-row">
+                  <span id="admin-ws-code" class="code-tag mono"></span>
+                  <h2 id="admin-ws-title">Select a Course to Process</h2>
+                  <span id="admin-ws-status-badge" class="status-badge" hidden></span>
+                </div>
+                <p id="admin-ws-meta" class="muted-text">Select an approved or processed course from the Course Management tab to enter external marks and publish.</p>
+              </div>
+              <div class="cohort-metrics">
+                <div class="metric-item">
+                  <span class="metric-label">Registered</span>
+                  <strong id="admin-ws-count" class="metric-value mono">0</strong>
+                </div>
+                <div class="metric-item">
+                  <span class="metric-label">Cohort Mean</span>
+                  <strong id="admin-ws-mean" class="metric-value mono">--</strong>
+                </div>
+                <div class="metric-item">
+                  <span class="metric-label">Cohort SD</span>
+                  <strong id="admin-ws-sd" class="metric-value mono">--</strong>
+                </div>
+              </div>
+            </div>
+
+            <div id="admin-ws-notice" class="alert alert-info" hidden>
+              <div class="alert-body">
+                <strong id="admin-ws-notice-title" class="alert-title"></strong>
+                <span id="admin-ws-notice-text" class="alert-message"></span>
+              </div>
+            </div>
+
+            <div class="table-wrap table-scroll-md">
+              <table class="data-table dense-table">
+                <thead>
+                  <tr>
+                    <th>Student Reg No</th>
+                    <th>Student Name</th>
+                    <th class="num">Internal (/60)</th>
+                    <th class="center">External Raw (0–100)</th>
+                    <th class="num">External (/40)</th>
+                    <th class="num">Total (/100)</th>
+                    <th class="center">Grade</th>
+                  </tr>
+                </thead>
+                <tbody id="admin-marks-tbody">
+                  <tr>
+                    <td colspan="7" class="table-empty">Please select a course from the Course Management directory to inspect marks.</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+
+            <div id="admin-ws-actions" class="workspace-footer" hidden>
+              <p class="muted-text">
+                VVITU Common Regulations: Internal (/60) + Scaled External (Raw &times; 0.40 = /40) = Total (/100). Pass requires External &ge; 35/100 and Total &ge; 40/100. Relative grades (O, A+, A, B+, B, C, P, F) are computed from Cohort Mean (&mu;) and SD (&sigma;).
+              </p>
+              <div class="btn-group">
+                <button type="button" id="btn-admin-save-external" class="btn btn-secondary">
+                  Save External Marks
+                </button>
+                <button type="button" id="btn-admin-calculate" class="btn btn-primary">
+                  Calculate Results
+                </button>
+                <button type="button" id="btn-admin-publish" class="btn btn-success">
+                  Publish Results
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Admin Tab 2: Master Data -->
+        <div id="admin-tab-master" class="tab-panel" hidden>
+          <div class="card">
+            <div class="card-toolbar">
+              <div>
+                <h2>Student Master Directory</h2>
+                <p id="admin-students-count" class="muted-text">Loading enrolled students...</p>
+              </div>
+              <div class="toolbar-controls">
+                <input
+                  type="search"
+                  id="admin-student-search"
+                  class="search-input"
+                  placeholder="Search by Reg No, Name, Programme, Semester..."
+                  aria-label="Search students"
+                />
+                <button type="button" id="btn-admin-open-student-sync-master" class="btn btn-secondary btn-sm">
+                  Sync / Import Students
+                </button>
+                <button type="button" id="btn-admin-assign-all-students-master" class="btn btn-primary btn-sm">
+                  Assign All to All Courses
+                </button>
+                <button type="button" id="btn-admin-refresh-master" class="btn btn-secondary btn-sm">
+                  Refresh
+                </button>
+              </div>
+            </div>
+
+            <div class="table-wrap table-scroll-md">
+              <table class="data-table">
+                <thead>
+                  <tr>
+                    <th>Reg No</th>
+                    <th>Full Name</th>
+                    <th>Programme</th>
+                    <th class="num">Semester</th>
+                    <th class="num">Batch Year</th>
+                    <th>Email</th>
+                  </tr>
+                </thead>
+                <tbody id="admin-students-tbody">
+                  <tr>
+                    <td colspan="6" class="table-empty">Loading student records...</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          <div class="card workspace-card">
+            <div class="card-toolbar">
+              <div>
+                <h2>Faculty Directory</h2>
+                <p id="admin-faculty-count" class="muted-text">Loading faculty members...</p>
+              </div>
+              <div class="toolbar-controls">
+                <input
+                  type="search"
+                  id="admin-faculty-search"
+                  class="search-input"
+                  placeholder="Search faculty by Emp No, Name, Department..."
+                  aria-label="Search faculty"
+                />
+              </div>
+            </div>
+
+            <div class="table-wrap table-scroll-sm">
+              <table class="data-table">
+                <thead>
+                  <tr>
+                    <th>Emp No</th>
+                    <th>Full Name</th>
+                    <th>Department</th>
+                    <th>Email</th>
+                    <th class="actions-col">Action</th>
+                  </tr>
+                </thead>
+                <tbody id="admin-faculty-tbody">
+                  <tr>
+                    <td colspan="5" class="table-empty">Loading faculty records...</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+
+        <!-- Admin Tab 3: Audit Logs -->
+        <div id="admin-tab-audit" class="tab-panel" hidden>
+          <div class="card">
+            <div class="card-toolbar">
+              <div>
+                <h2>System Audit Trail</h2>
+                <p class="muted-text">Recent mark submissions, approvals, returns, calculations, and publications.</p>
+              </div>
+              <div class="toolbar-controls">
+                <input
+                  type="search"
+                  id="admin-audit-search"
+                  class="search-input"
+                  placeholder="Filter by action, entity, or actor..."
+                  aria-label="Filter audit logs"
+                />
+                <button type="button" id="btn-admin-refresh-audit" class="btn btn-secondary btn-sm">
+                  Refresh Logs
+                </button>
+              </div>
+            </div>
+
+            <div class="table-wrap table-scroll-md">
+              <table class="data-table">
+                <thead>
+                  <tr>
+                    <th>Timestamp</th>
+                    <th>Actor</th>
+                    <th>Action</th>
+                    <th>Entity</th>
+                    <th>Entity ID</th>
+                    <th>Details</th>
+                  </tr>
+                </thead>
+                <tbody id="admin-audit-tbody">
+                  <tr>
+                    <td colspan="6" class="table-empty">Loading audit logs...</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 3. FACULTY DASHBOARD -->
+      <section id="view-faculty" class="view-section container" hidden>
+        <div class="page-head">
+          <div>
+            <p class="page-kicker">Faculty Course Workspace</p>
+            <h1 class="page-title">Assigned Courses &amp; Marks Entry</h1>
+          </div>
+          <button type="button" id="btn-faculty-refresh" class="btn btn-secondary btn-sm">
+            Refresh Assigned Courses
+          </button>
+        </div>
+
+        <!-- Faculty KPI Summary Strip (Strictly Actual Data) -->
+        <div class="kpi-grid">
+          <div class="kpi-card">
+            <span class="kpi-label">Assigned Courses</span>
+            <strong id="kpi-faculty-total" class="kpi-value mono">0</strong>
+            <span class="kpi-sub">Authorized to your profile</span>
+          </div>
+          <div class="kpi-card kpi-card-gold">
+            <span class="kpi-label">Open for Entry</span>
+            <strong id="kpi-faculty-editable" class="kpi-value mono">0</strong>
+            <span class="kpi-sub">Draft or returned courses</span>
+          </div>
+          <div class="kpi-card">
+            <span class="kpi-label">Submitted / Verified</span>
+            <strong id="kpi-faculty-locked" class="kpi-value mono">0</strong>
+            <span class="kpi-sub">Locked under verification</span>
+          </div>
+          <div class="kpi-card">
+            <span class="kpi-label">Registered Students</span>
+            <strong id="kpi-faculty-students" class="kpi-value mono">None</strong>
+            <span id="kpi-faculty-students-sub" class="kpi-sub">No actual registrations imported</span>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-toolbar">
+            <div>
+              <h2>My Assigned Courses</h2>
+              <p class="muted-text">
+                Only courses explicitly assigned to your faculty profile by an administrator are accessible here.
+              </p>
+            </div>
+          </div>
+          <div class="table-wrap table-scroll-sm">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th>Course Code</th>
+                  <th>Course Name</th>
+                  <th>Department</th>
+                  <th class="num">Students</th>
+                  <th>Submission Status</th>
+                  <th class="actions-col">Action</th>
+                </tr>
+              </thead>
+              <tbody id="faculty-courses-tbody">
+                <tr>
+                  <td colspan="6" class="table-empty">Loading assigned courses...</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- Selected Course Marks Entry Card -->
+        <div id="faculty-course-workspace" class="card workspace-card" hidden>
+          <div class="workspace-header">
+            <div>
+              <div class="workspace-title-row">
+                <span id="faculty-ws-code" class="code-tag mono"></span>
+                <h2 id="faculty-ws-title"></h2>
+                <span id="faculty-ws-status-badge" class="status-badge" hidden></span>
+              </div>
+              <p id="faculty-ws-meta" class="muted-text"></p>
+            </div>
+            <div class="cohort-metrics">
+              <div class="metric-item">
+                <span class="metric-label">Registered Students</span>
+                <strong id="faculty-ws-reg-count" class="metric-value mono">0</strong>
+              </div>
+              <div class="metric-item">
+                <span class="metric-label">Grading Rules</span>
+                <strong class="metric-value" style="font-size: 0.85rem;">60:40 Relative</strong>
+              </div>
+            </div>
+          </div>
+
+          <div id="faculty-regulations-notice" class="alert alert-info">
+            <div class="alert-body">
+              <strong class="alert-title">Configurable Examination Rules:</strong>
+              <span class="alert-message">
+                Maximum marks, internal/external assessment breakdowns, pass criteria, and grading rules are not configured yet and have not been invented. Specify the assessment component and examination/semester label below when entering marks.
+              </span>
+            </div>
+          </div>
+
+          <!-- Configurable Assessment Component & Examination Context -->
+          <div class="marks-config-bar">
+            <div class="form-field">
+              <label for="faculty-assessment-component">Assessment Component (Configurable)</label>
+              <input
+                type="text"
+                id="faculty-assessment-component"
+                placeholder="e.g., Pending regulation component name"
+                maxlength="100"
+              />
+            </div>
+            <div class="form-field">
+              <label for="faculty-exam-term">Academic Examination / Semester</label>
+              <input
+                type="text"
+                id="faculty-exam-term"
+                placeholder="Not provided — enter examination or semester"
+                maxlength="80"
+              />
+            </div>
+          </div>
+
+          <div id="faculty-validation-alert" class="alert alert-error" hidden>
+            <div class="alert-body">
+              <strong class="alert-title">Validation Error:</strong>
+              <span id="faculty-validation-text" class="alert-message"></span>
+            </div>
+          </div>
+
+          <div id="faculty-remarks-alert" class="alert alert-error" hidden>
+            <div class="alert-body">
+              <strong class="alert-title">Returned for Correction:</strong>
+              <span id="faculty-remarks-text" class="alert-message"></span>
+            </div>
+          </div>
+
+          <div id="faculty-locked-alert" class="alert alert-info" hidden>
+            <div class="alert-body">
+              <strong class="alert-title">Submission Locked:</strong>
+              <span id="faculty-locked-text" class="alert-message"></span>
+            </div>
+          </div>
+
+          <div class="table-wrap table-scroll-md">
+            <table class="data-table dense-table">
+              <thead>
+                <tr>
+                  <th>Student Reg No</th>
+                  <th>Student Name</th>
+                  <th>Assessment Component</th>
+                  <th class="center">Marks Obtained</th>
+                  <th>Submission Status</th>
+                  <th>Entered By (Faculty)</th>
+                </tr>
+              </thead>
+              <tbody id="faculty-marks-tbody"></tbody>
+            </table>
+          </div>
+
+          <div id="faculty-ws-actions" class="workspace-footer">
+            <p id="faculty-ws-footer-note" class="muted-text">
+              Save entries as a draft anytime, or submit finalized marks for administrative verification.
+            </p>
+            <div class="btn-group">
+              <button type="button" id="btn-faculty-save-draft" class="btn btn-secondary">
+                Save Draft
+              </button>
+              <button type="button" id="btn-faculty-submit-hod" class="btn btn-primary">
+                Submit for Verification
+              </button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 4. HOD DASHBOARD -->
+      <section id="view-hod" class="view-section container" hidden>
+        <div class="page-head">
+          <div>
+            <p class="page-kicker">Head of Department Verification</p>
+            <h1 class="page-title">Internal Marks Review &amp; Approval</h1>
+          </div>
+        </div>
+
+        <!-- HOD KPI Summary Strip -->
+        <div class="kpi-grid">
+          <div class="kpi-card kpi-card-gold">
+            <span class="kpi-label">Courses in View</span>
+            <strong id="kpi-hod-visible" class="kpi-value mono">0</strong>
+            <span id="kpi-hod-filter-label" class="kpi-sub">Filtered by status</span>
+          </div>
+          <div class="kpi-card">
+            <span class="kpi-label">Pending Reviews</span>
+            <strong id="kpi-hod-pending" class="kpi-value mono">0</strong>
+            <span class="kpi-sub">Awaiting HOD sign-off</span>
+          </div>
+          <div class="kpi-card">
+            <span class="kpi-label">Approved in View</span>
+            <strong id="kpi-hod-approved" class="kpi-value mono">0</strong>
+            <span class="kpi-sub">Cleared for External Exam</span>
+          </div>
+          <div class="kpi-card">
+            <span class="kpi-label">Inspected Course</span>
+            <strong id="kpi-hod-avg" class="kpi-value mono">--</strong>
+            <span class="kpi-sub">Registered students with marks</span>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-toolbar">
+            <div>
+              <h2>Departmental Course Submissions</h2>
+              <p class="muted-text">Select a submitted course to inspect student marks before approving or returning.</p>
+            </div>
+            <button type="button" id="btn-hod-refresh" class="btn btn-secondary btn-sm">
+              Refresh
+            </button>
+          </div>
+
+          <div class="table-wrap table-scroll-sm">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th>Code</th>
+                  <th>Course Name</th>
+                  <th>Assigned Faculty</th>
+                  <th>Semester</th>
+                  <th class="num">Credits</th>
+                  <th>Status</th>
+                  <th>Submitted</th>
+                  <th class="actions-col">Action</th>
+                </tr>
+              </thead>
+              <tbody id="hod-courses-tbody">
+                <tr>
+                  <td colspan="8" class="table-empty">Loading courses...</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- HOD Course Inspection Card -->
+        <div id="hod-course-workspace" class="card workspace-card" hidden>
+          <div class="workspace-header">
+            <div>
+              <div class="workspace-title-row">
+                <span id="hod-ws-code" class="code-tag mono"></span>
+                <h2 id="hod-ws-title"></h2>
+                <span id="hod-ws-status-badge" class="status-badge"></span>
+              </div>
+              <p id="hod-ws-meta" class="muted-text"></p>
+            </div>
+            <div class="cohort-metrics">
+              <div class="metric-item">
+                <span class="metric-label">Registered Students</span>
+                <strong id="hod-ws-count" class="metric-value mono">0</strong>
+              </div>
+              <div class="metric-item">
+                <span class="metric-label">Marks Recorded</span>
+                <strong id="hod-ws-avg" class="metric-value mono">--</strong>
+              </div>
+            </div>
+          </div>
+
+          <div id="hod-ws-remarks-banner" class="alert alert-warning" hidden>
+            <div class="alert-body">
+              <strong class="alert-title">Recorded HOD Remarks</strong>
+              <span id="hod-ws-remarks-text" class="alert-message"></span>
+            </div>
+          </div>
+
+          <div class="table-wrap table-scroll-md">
+            <table class="data-table dense-table">
+              <thead>
+                <tr>
+                  <th>Student Reg No</th>
+                  <th>Student Name</th>
+                  <th>Assessment Component</th>
+                  <th>Exam / Semester</th>
+                  <th class="num">Marks Obtained</th>
+                  <th>Status</th>
+                  <th>Entered By</th>
+                </tr>
+              </thead>
+              <tbody id="hod-marks-tbody"></tbody>
+            </table>
+          </div>
+
+          <div id="hod-ws-actions" class="workspace-footer">
+            <p class="muted-text">
+              Approving verifies the faculty marks submission for the Examination Cell. Returning requires mandatory remarks.
+            </p>
+            <div class="btn-group">
+              <button type="button" id="btn-hod-return" class="btn btn-danger-outline">
+                Return for Correction
+              </button>
+              <button type="button" id="btn-hod-approve" class="btn btn-success">
+                Approve Submission
+              </button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 5. STUDENT PORTAL -->
+      <section id="view-student" class="view-section container" hidden>
+        <div class="page-head no-print">
+          <div>
+            <p class="page-kicker">Student Academic Portal</p>
+            <h1 class="page-title">Published Semester Grade Memo</h1>
+          </div>
+          <div class="btn-group">
+            <button type="button" id="btn-student-refresh" class="btn btn-secondary">
+              Refresh Results
+            </button>
+            <button type="button" id="btn-student-download-csv" class="btn btn-secondary" disabled>
+              Download CSV
+            </button>
+            <button type="button" id="btn-student-download-pdf" class="btn btn-primary" disabled>
+              <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+                <polyline points="7 10 12 15 17 10" />
+                <line x1="12" y1="15" x2="12" y2="3" />
+              </svg>
+              Download Result (PDF)
+            </button>
+            <button type="button" id="btn-student-print" class="btn btn-secondary">
+              Print Statement
+            </button>
+          </div>
+        </div>
+
+        <!-- Student KPI Summary Strip (Screen-only quick summary) -->
+        <div class="kpi-grid no-print">
+          <div class="kpi-card">
+            <span class="kpi-label">Published Courses</span>
+            <strong id="kpi-student-courses" class="kpi-value mono">0</strong>
+            <span class="kpi-sub">Officially released</span>
+          </div>
+          <div class="kpi-card">
+            <span class="kpi-label">Registered Credits</span>
+            <strong id="kpi-student-credits" class="kpi-value mono">0</strong>
+            <span class="kpi-sub">Total semester credits</span>
+          </div>
+          <div class="kpi-card">
+            <span class="kpi-label">Earned Credits</span>
+            <strong id="kpi-student-earned" class="kpi-value mono">0</strong>
+            <span class="kpi-sub">Cleared courses</span>
+          </div>
+          <div class="kpi-card kpi-card-gold">
+            <span class="kpi-label">Semester GPA</span>
+            <strong id="kpi-student-sgpa" class="kpi-value mono">--</strong>
+            <span class="kpi-sub">10-Point Relative Scale</span>
+          </div>
+        </div>
+
+        <!-- Printable Official VVITU Semester Grade Memo -->
+        <article id="printable-statement" class="card statement-sheet">
+          <div class="statement-masthead">
+            <div class="logo-pill logo-pill-memo">
+              <img
+                src="https://www.vvitu.ac.in/assets/VVIT_logo-BtT-k3OM.png"
+                alt="Vasireddy Venkatadri International Technological University Logo"
+                referrerpolicy="no-referrer"
+                class="vvitu-logo-img vvitu-logo-img-lg"
+                onerror="this.hidden=true;this.nextElementSibling.hidden=false;"
+              />
+              <svg class="vvitu-logo-fallback" viewBox="0 0 80 80" width="54" height="54" aria-hidden="true" hidden>
+                <path d="M40 5L11 16V38C11 56.2 23.3 71.8 40 77C56.7 71.8 69 56.2 69 38V16L40 5Z" fill="#A61C1C" stroke="#D97706" stroke-width="2.5" />
+                <path d="M26 29L40 54L54 29" fill="none" stroke="#FFFFFF" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" />
+                <path d="M31.5 29L40 44L48.5 29" fill="none" stroke="#D97706" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" />
+                <circle cx="40" cy="21" r="3" fill="#D97706" />
+              </svg>
+            </div>
+            <div class="statement-university">
+              <h2>Vasireddy Venkatadri International Technological University</h2>
+              <p>Nambur, Guntur District, Andhra Pradesh &middot; Office of the Controller of Examinations</p>
+              <p class="statement-doc-title">Provisional Semester Grade Memo &amp; Result Statement</p>
+            </div>
+          </div>
+
+          <!-- Student Profile Strip -->
+          <div class="student-profile-grid">
+            <div class="profile-field">
+              <span class="profile-label">Student Name</span>
+              <strong id="student-profile-name" class="profile-val">--</strong>
+            </div>
+            <div class="profile-field">
+              <span class="profile-label">Roll No / Reg No</span>
+              <strong id="student-profile-regno" class="profile-val mono">--</strong>
+            </div>
+            <div class="profile-field">
+              <span class="profile-label">Programme</span>
+              <strong id="student-profile-programme" class="profile-val">CAD</strong>
+            </div>
+            <div class="profile-field">
+              <span class="profile-label">Semester &amp; Batch</span>
+              <strong id="student-profile-batch" class="profile-val">--</strong>
+            </div>
+          </div>
+
+          <!-- Published Results Table -->
+          <div class="table-wrap">
+            <table class="data-table statement-table">
+              <thead>
+                <tr>
+                  <th>Course Code</th>
+                  <th>Title</th>
+                  <th class="num">Credits</th>
+                  <th class="num">Mid /30</th>
+                  <th class="num">CA /30</th>
+                  <th class="num">Internal /60</th>
+                  <th class="num">External /40</th>
+                  <th class="num">Total /100</th>
+                  <th class="center">Grade</th>
+                </tr>
+              </thead>
+              <tbody id="student-results-tbody">
+                <tr>
+                  <td colspan="9" class="table-empty">Loading published results...</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <!-- SGPA Summary Strip -->
+          <div class="sgpa-summary-grid">
+            <div class="sgpa-box">
+              <span class="profile-label">Published Courses</span>
+              <strong id="student-total-courses" class="sgpa-num mono">0</strong>
+            </div>
+            <div class="sgpa-box">
+              <span class="profile-label">Total Credits</span>
+              <strong id="student-total-credits" class="sgpa-num mono">0</strong>
+            </div>
+            <div class="sgpa-box">
+              <span class="profile-label">Earned Credits</span>
+              <strong id="student-earned-credits" class="sgpa-num mono">0</strong>
+            </div>
+            <div class="sgpa-box sgpa-box-highlight">
+              <span class="profile-label">SGPA (10-Point Scale)</span>
+              <strong id="student-sgpa" class="sgpa-num mono">--</strong>
+            </div>
+          </div>
+
+          <!-- Official Signature Block -->
+          <div class="statement-footer">
+            <div class="statement-note">
+              <p>Issued on <span id="student-print-date" class="mono"></span> via VVITU Student Result Processing System (SRPS).</p>
+              <p>Grades shown reflect officially published cohort-normalized results only.</p>
+            </div>
+            <div class="signature-row">
+              <div class="signature-block">
+                <div class="signature-line"></div>
+                <span>Head of Department</span>
+              </div>
+              <div class="signature-block">
+                <div class="signature-line"></div>
+                <span>Controller of Examinations</span>
+              </div>
+            </div>
+          </div>
+        </article>
+      </section>
+    </main>
+
+    <!-- Confirmation Modal (State Transitions & Mandatory Remarks) -->
+    <div id="confirm-modal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="confirm-modal-title" hidden>
+      <div class="modal-dialog">
+        <div class="modal-header">
+          <h3 id="confirm-modal-title">Confirm Action</h3>
+          <button type="button" id="btn-confirm-close" class="modal-close" aria-label="Close modal">&times;</button>
+        </div>
+        <div class="modal-body">
+          <p id="confirm-modal-message"></p>
+          <div id="confirm-remarks-wrap" class="form-field" hidden>
+            <label for="confirm-remarks-input">
+              Remarks for Faculty <span class="required-star">*</span>
+            </label>
+            <textarea
+              id="confirm-remarks-input"
+              rows="3"
+              placeholder="Specify the exact mark discrepancy or correction required..."
+            ></textarea>
+            <p id="confirm-remarks-error" class="field-error" hidden>Remarks are mandatory when returning a course for correction.</p>
+          </div>
+        </div>
+        <div class="modal-footer">
+          <button type="button" id="btn-confirm-cancel" class="btn btn-secondary">Cancel</button>
+          <button type="button" id="btn-confirm-ok" class="btn btn-primary">Confirm</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Dedicated Admin Faculty Assignment / Reassignment Modal -->
+    <div id="assign-faculty-modal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="assign-modal-title" hidden>
+      <div class="modal-dialog modal-dialog-lg">
+        <div class="modal-header">
+          <div>
+            <h3 id="assign-modal-title">Assign / Change Faculty</h3>
+            <p id="assign-modal-subtitle" class="muted-text" style="margin-top: 2px;"></p>
+          </div>
+          <button type="button" id="btn-assign-close" class="modal-close" aria-label="Close modal">&times;</button>
+        </div>
+        <div class="modal-body">
+          <div id="assign-modal-error" class="alert alert-error" hidden>
+            <div class="alert-body">
+              <strong class="alert-title">Assignment Error:</strong>
+              <span id="assign-modal-error-text" class="alert-message"></span>
+            </div>
+          </div>
+
+          <form id="assign-faculty-form" class="stack-form">
+            <div class="form-field">
+              <label for="assign-faculty-select">Assigned Faculty Member</label>
+              <select id="assign-faculty-select" class="select-input" style="width: 100%;"></select>
+              <span class="muted-text">
+                Select a faculty member to assign or reassign this course, or choose "Unassigned" to revoke current allocation.
+              </span>
+            </div>
+
+            <div class="form-field">
+              <label for="assign-faculty-remarks">Assignment Remarks (Recorded in Audit Log)</label>
+              <textarea
+                id="assign-faculty-remarks"
+                rows="2"
+                placeholder="Optional reason for faculty allocation or change..."
+              ></textarea>
+            </div>
+          </form>
+
+          <div class="assignment-history-section">
+            <h4>Assignment Audit History</h4>
+            <div id="assign-history-list" class="assignment-history-list">
+              <p class="muted-text">Loading history...</p>
+            </div>
+          </div>
+        </div>
+        <div class="modal-footer">
+          <button type="button" id="btn-assign-cancel" class="btn btn-secondary">Cancel</button>
+          <button type="button" id="btn-assign-save" class="btn btn-primary">Save Assignment</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Admin Sync / Import Actual Students & Bulk Course Assignment Modal -->
+    <div id="student-sync-modal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="student-sync-modal-title" hidden>
+      <div class="modal-dialog modal-dialog-lg">
+        <div class="modal-header">
+          <div>
+            <h3 id="student-sync-modal-title">Load Actual Students &amp; Assign to All 9 Courses</h3>
+            <p class="muted-text" style="margin-top: 2px;">
+              Pull your existing students directly from Supabase or upload/paste your CSV roster. No dummy students are fabricated.
+            </p>
+          </div>
+          <button type="button" id="btn-sync-close" class="modal-close" aria-label="Close modal">&times;</button>
+        </div>
+        <div class="modal-body">
+          <div id="student-sync-error" class="alert alert-error" hidden>
+            <div class="alert-body">
+              <strong class="alert-title">Import / Sync Error:</strong>
+              <span id="student-sync-error-text" class="alert-message"></span>
+            </div>
+          </div>
+
+          <div class="segmented-control" role="tablist" style="margin-bottom: 16px;">
+            <button type="button" class="seg-btn active" data-sync-tab="supabase" role="tab" aria-selected="true">
+              Pull from Supabase
+            </button>
+            <button type="button" class="seg-btn" data-sync-tab="csv" role="tab" aria-selected="false">
+              Upload / Paste CSV Roster
+            </button>
+          </div>
+
+          <!-- Tab 1: Pull directly from live Supabase public.students -->
+          <div id="sync-panel-supabase" class="stack-form">
+            <p class="muted-text">
+              Sign in once with your Supabase Admin account to read all existing student records from <code>public.students</code> and automatically assign every student to all 9 courses. Credentials are used only for this fetch and are never stored.
+            </p>
+            <div class="form-field">
+              <label for="sync-supabase-email">Supabase Admin Email</label>
+              <input type="email" id="sync-supabase-email" placeholder="admin@vvitu.ac.in" autocomplete="off" />
+            </div>
+            <div class="form-field">
+              <label for="sync-supabase-password">Supabase Admin Password</label>
+              <input type="password" id="sync-supabase-password" placeholder="Enter Supabase Admin password" autocomplete="off" />
+            </div>
+          </div>
+
+          <!-- Tab 2: Upload / Paste CSV or TSV Roster -->
+          <div id="sync-panel-csv" class="stack-form" hidden>
+            <p class="muted-text">
+              Upload a <code>.csv</code> file or paste rows with columns: <code>reg_no, full_name, email, programme, semester, batch_year</code> (only <code>reg_no</code> and <code>full_name</code> are required).
+            </p>
+            <div class="form-field">
+              <label for="sync-csv-file">Upload CSV File (Optional)</label>
+              <input type="file" id="sync-csv-file" accept=".csv,.tsv,.txt" />
+            </div>
+            <div class="form-field">
+              <label for="sync-csv-text">Student Roster Rows</label>
+              <textarea
+                id="sync-csv-text"
+                rows="6"
+                class="mono"
+                placeholder="reg_no,full_name,email,programme,semester,batch_year&#10;2025dadbt10001,A Vaishnavi,2025dadbt10001@vvitu.ac.in,B.Tech,2,2025"
+              ></textarea>
+            </div>
+          </div>
+
+          <label style="display: flex; align-items: center; gap: 8px; margin-top: 14px; font-size: 0.9rem;">
+            <input type="checkbox" id="sync-assign-all-checkbox" checked />
+            <span>Automatically assign all loaded students to all 9 courses</span>
+          </label>
+        </div>
+        <div class="modal-footer">
+          <button type="button" id="btn-sync-cancel" class="btn btn-secondary">Cancel</button>
+          <button type="button" id="btn-sync-submit" class="btn btn-primary">Pull &amp; Assign All Students</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Admin Edit Faculty Name Modal -->
+    <div id="edit-faculty-modal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="edit-faculty-title" hidden>
+      <div class="modal-dialog">
+        <div class="modal-header">
+          <h3 id="edit-faculty-title">Edit Faculty Name</h3>
+          <button type="button" id="btn-edit-fac-close" class="modal-close" aria-label="Close modal">&times;</button>
+        </div>
+        <div class="modal-body">
+          <div id="edit-fac-error" class="alert alert-error" hidden>
+            <div class="alert-body">
+              <strong class="alert-title">Update Error:</strong>
+              <span id="edit-fac-error-text" class="alert-message"></span>
+            </div>
+          </div>
+          <div class="form-field">
+            <label for="edit-fac-name-input">Confirmed Full Name</label>
+            <input type="text" id="edit-fac-name-input" placeholder="Enter exact confirmed faculty name" />
+          </div>
+        </div>
+        <div class="modal-footer">
+          <button type="button" id="btn-edit-fac-cancel" class="btn btn-secondary">Cancel</button>
+          <button type="button" id="btn-edit-fac-save" class="btn btn-primary">Save Name</button>
+        </div>
+      </div>
+    </div>
+
+    <script type="module" src="./app.js"></script>
+  </body>
+</html>

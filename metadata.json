@@ -1,0 +1,8 @@
+{
+  "name": "Remix Remix VVITU Student Result Processing System (SRPS)",
+  "description": "University academic result processing portal for Vasireddy Venkatadri International Technological University with Faculty internal mark entry, HOD verification, Admin relative grading and publishing, and printable Student result statements.",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}
